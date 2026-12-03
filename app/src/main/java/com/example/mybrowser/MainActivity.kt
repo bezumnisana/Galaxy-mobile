@@ -259,7 +259,7 @@ class MainActivity : Activity() {
             setHintTextColor(0xB3FFFFFF.toInt())
             setTextColor(Color.WHITE)
             textSize = 17f
-            singleLine = true
+            setSingleLine(true)
             gravity = Gravity.CENTER
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
             imeOptions = EditorInfo.IME_ACTION_GO
@@ -796,7 +796,7 @@ class MainActivity : Activity() {
             setHintTextColor(0xB3FFFFFF.toInt())
             setTextColor(Color.WHITE)
             textSize = 15f
-            singleLine = true
+            setSingleLine(true)
             imeOptions = EditorInfo.IME_ACTION_GO
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
             setPadding(dp(16), dp(10), dp(16), dp(10))
