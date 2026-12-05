@@ -1,1 +1,1 @@
-# Galaxy-mobile
+# Galaxy для Android

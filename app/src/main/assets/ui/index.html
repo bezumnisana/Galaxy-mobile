@@ -1,0 +1,96 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Galaxy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
+<symbol id="y" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#fc3f1d"/><text x="24" y="34" font-size="30" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">Я</text></symbol>
+<symbol id="d" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#de5833"/><circle cx="24" cy="26" r="14" fill="#fff"/><text x="24" y="33" font-size="20" font-weight="700" fill="#de5833" text-anchor="middle" font-family="Arial">D</text></symbol>
+</defs></svg>
+<div id="bg"><canvas id="sky"></canvas><div id="neb"></div><div id="aur"><b class="au a1"></b><b class="au a2"></b><b class="au a3"></b></div><div id="solar"><i class="sun"></i><b class="o" style="--r:9;--d:8s;--s:5px;--c:#b5b5b5"><u></u></b><b class="o" style="--r:14;--d:14s;--s:8px;--c:#e6c27a"><u></u></b><b class="o" style="--r:19.5;--d:22s;--s:9px;--c:#5aa0ff"><u></u></b><b class="o" style="--r:25;--d:32s;--s:7px;--c:#ff7a5a"><u></u></b><b class="o" style="--r:31.5;--d:50s;--s:16px;--c:#e0b88a"><u></u></b><b class="o" style="--r:38;--d:70s;--s:14px;--c:#f0dca0"><u></u></b><b class="o" style="--r:43.5;--d:95s;--s:11px;--c:#8fe3e8"><u></u></b><b class="o" style="--r:48.5;--d:120s;--s:11px;--c:#6a7cff"><u></u></b></div>
+  <div class="dw back"><canvas class="disk"></canvas></div><canvas id="core"></canvas><div class="dw front"><canvas class="disk"></canvas></div>
+  <div id="home"><div id="hc"><div id="clk"><div id="tm"></div><div id="dt"></div></div><div id="sb" class="glass"><span id="se"></span><input id="q" list="qs" placeholder="поиск" autocomplete="off"><datalist id="qs"></datalist></div><div id="pins"></div></div><div id="ver">galaxy Release</div></div></div>
+
+<div id="bar" class="glass"><div id="tabs"></div><div id="nav"></div><div id="menu" class="glass" hidden></div><div id="dlp" class="glass" hidden></div></div>
+<main id="content">
+  <aside id="hist" class="glass panel" hidden><h3><span id="st">Журнал</span><span><button id="clr">Очистить</button> <button data-x>✕</button></span></h3><div id="hf"><input type="text" id="hs" placeholder="Поиск в журнале"><select id="hr"><option value="0">За всё время</option><option value="3600000">За час</option><option value="86400000">За сутки</option><option value="604800000">За неделю</option></select></div><div id="hl"></div></aside>
+  <div id="settings" hidden>
+    <nav><h3>Настройки</h3>
+      <button data-s="start">Главная и запуск</button><button data-s="search">Поиск</button><button data-s="priv">Приватность и защита</button>
+      <button data-s="look">Внешний вид</button><button data-s="tabs">Панель и вкладки</button><button data-s="dl">Загрузки</button>
+      <button data-s="perf">Производительность</button><button data-s="acc">Доступность</button><button data-s="data">Данные и сброс</button><button data-s="about">О Galaxy</button>
+      <button data-x style="margin-top:auto">Закрыть</button></nav>
+    <div id="sc"><input type="text" id="ss" placeholder="Поиск в настройках">
+      <section data-sec="start"><h3>Главная и запуск</h3>
+        <label>При запуске <select data-k="startup"><option value="home">Открыть Galaxy</option><option value="restore">Восстановить прошлую сессию</option></select></label>
+        <label>Новая вкладка <select data-k="newTab"><option value="galaxy">Главный экран Galaxy</option><option value="url">Свой адрес</option></select></label>
+        <label>Свой адрес <input type="text" data-k="homeUrl" placeholder="https://..."></label>
+        <h4>Закреплённые сайты</h4><p>Правая кнопка мыши по вкладке → «Закрепить на главной». Три ячейки под поиском.</p>
+        <label>Очистить закреплённые <button id="clrpins">Очистить</button></label>
+        <h4>Браузер по умолчанию</h4><p>Откройте настройки Android и выберите Galaxy в пункте «Браузер».</p>
+        <label>Приложения по умолчанию <button id="defb">Открыть</button></label></section>
+      <section data-sec="search" hidden><h3>Поиск</h3><p>Поисковая система по умолчанию</p><div id="eng2"></div>
+        <label>Подсказки из журнала поиска <input type="checkbox" data-k="suggest"></label></section>
+      <section data-sec="priv" hidden><h3>Приватность и защита</h3>
+        <label>Сохранять журнал поиска <input type="checkbox" data-k="saveHist"></label>
+        <label>Только HTTPS (http → https) <input type="checkbox" data-k="https"></label>
+        <label>Блокировать рекламу, опросы и всплывающие окна <input type="checkbox" data-k="adblock"></label>
+        <p>Скрывает рекламные блоки, баннеры cookie, окна «поделитесь отзывом» и всплывающие окна без вашего клика. Работает при открытии страницы.</p>
+        <label>Очищать журнал при закрытии <input type="checkbox" data-k="clearExit"></label>
+        <label>Очистить журнал за <select id="cr"><option value="3600000">час</option><option value="86400000">сутки</option><option value="604800000">неделю</option><option value="0">всё время</option></select></label>
+        <label>Выполнить очистку <button id="clr3">Очистить</button></label>
+        <p>Приватная вкладка: меню ⋮ → «Новая приватная вкладка». Не сохраняет журнал и куки.</p></section>
+      <section data-sec="look" hidden><h3>Внешний вид</h3>
+        <h4>Готовые темы</h4><div id="pre"><button data-p="white">OLED белая дыра</button><button data-p="black">Чёрная</button><button data-p="stars">Звёзды</button><button data-p="solar">Солнечная система</button><button data-p="nebula">Туманность</button><button data-p="aurora">Аврора</button><button data-p="glass">Светлое стекло</button><button data-p="neon">Неон</button><button data-p="ice">Лёд</button><button data-p="gold">Золото</button></div>
+        <h4>Мои темы</h4><div id="mine"></div><div><input type="text" id="mn" placeholder="Название"> <button id="ms">Сохранить текущую</button></div>
+        <h4>Цвета</h4>
+        <label>Акцент <input type="color" data-k="accent"></label><label>Цвет стекла <input type="color" data-k="tint"></label>
+        <label>Цвет текста <input type="color" data-k="text"></label><label>Цвет диска <input type="color" data-k="diskColor"></label>
+        <h4>Стекло и форма</h4>
+        <label>Прозрачность стекла <input type="range" min="0.02" max="0.85" step="0.01" data-k="glass"></label>
+        <label>Размытие стекла <input type="range" min="0" max="30" data-k="blur"></label>
+        <label>Скругление <input type="range" min="0" max="28" data-k="rad"></label>
+        <h4>Фон</h4>
+        <label>Фон <select data-k="bgMode"><option value="anim">Чёрная дыра (анимация)</option><option value="static">Чёрная дыра (статика)</option><option value="black">Чёрный OLED</option><option value="stars">Звёзды и блики</option><option value="nebula">Туманность</option><option value="aurora">Аврора</option><option value="solar">Солнечная система</option><option value="image">Своя картинка</option></select></label>
+        <label>Картинка (URL) <input type="text" data-k="bgUrl" placeholder="https://..."></label>
+        <label>или файл <input type="file" id="bgFile" accept="image/*"></label>
+        <label>Скорость вращения <input type="range" min="5" max="100" data-k="speed"></label>
+        <h4>Шрифты</h4>
+        <label>Шрифт интерфейса <select data-k="font"><option>Segoe UI Variable</option><option>Segoe UI</option><option>Arial</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Georgia</option><option>Times New Roman</option><option>Consolas</option><option>Courier New</option><option>Comic Sans MS</option><option>Impact</option><option>Bahnschrift</option><option>Calibri</option></select></label>
+        <label>Свой шрифт (название) <input type="text" data-k="fontCustom" placeholder="Например: Bahnschrift"></label>
+        <label>или файл шрифта <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2"></label>
+        <label>Шрифт главного экрана <select data-k="titleFont"><option>Comic Sans MS</option><option>Bahnschrift</option><option>Segoe UI Light</option><option>Georgia</option><option>Palatino Linotype</option><option>Trebuchet MS</option><option>Century Gothic</option><option>Impact</option><option>Consolas</option></select></label>
+        <h4>Сайты</h4>
+        <label>Тёмный режим для всех сайтов (тяжелее) <input type="checkbox" data-k="darkSites"></label>
+        <h4>Выдача поиска</h4>
+        <label>Цвет карточек <input type="color" data-k="resTint"></label>
+        <label>Прозрачность карточек <input type="range" min="0.05" max="0.95" step="0.01" data-k="resAlpha"></label>
+        <label>Размытие за карточками (тяжелее) <input type="checkbox" data-k="pageBlur"></label></section>
+      <section data-sec="tabs" hidden><h3>Панель и вкладки</h3>
+        <h4>Кнопки панели</h4><div id="order"></div>
+        <h4>Вкладки</h4>
+        <label>Открывать ссылки в новой вкладке <input type="checkbox" data-k="newTabLinks"></label>
+        <label>Ширина вкладок <input type="range" min="90" max="300" data-k="tabw"></label>
+        <label>Усыплять неактивные вкладки <select data-k="sleep"><option value="0">никогда</option><option value="3">через 3 мин</option><option value="10">через 10 мин</option><option value="30">через 30 мин</option></select></label></section>
+      <section data-sec="dl" hidden><h3>Загрузки</h3>
+        <label>Показывать окно загрузок при старте <input type="checkbox" data-k="dlPopup"></label>
+        <label>Список загрузок <button id="dlshow">Открыть</button></label>
+        <label>Очистить список <button id="dlclear">Очистить</button></label></section>
+      <section data-sec="perf" hidden><h3>Производительность</h3>
+        <label>Лёгкий режим (без стекла и анимации) <input type="checkbox" data-k="lite"></label>
+        <label>FPS анимации <select data-k="fps"><option>15</option><option>24</option><option>30</option><option>60</option></select></label>
+        <label>Останавливать анимацию под окнами и страницами <input type="checkbox" data-k="pause"></label></section>
+      <section data-sec="acc" hidden><h3>Доступность</h3>
+        <label>Размер текста интерфейса <select data-k="fs"><option>13</option><option>14</option><option>16</option><option>18</option></select></label>
+        <label>Масштаб страниц <select data-k="pageZoom"><option>0.8</option><option>0.9</option><option>1</option><option>1.1</option><option>1.25</option><option>1.5</option></select></label>
+        <label>Уменьшить движение (без анимации) <input type="checkbox" data-k="reduce"></label>
+        <label>Язык перевода страниц <select data-k="trLang"><option value="ru">Русский</option><option value="en">English</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="zh-CN">中文</option><option value="ar">العربية</option></select></label></section>
+      <section data-sec="data" hidden><h3>Данные и сброс</h3>
+        <label>Тема <span><button id="exp">Экспорт</button> <button id="imp">Импорт</button></span></label>
+        <textarea id="io" rows="3" placeholder="JSON темы"></textarea>
+        <label>Сбросить все настройки <button id="reset">Сброс</button></label></section>
+      <section data-sec="about" hidden><h3>О Galaxy</h3><p>Galaxy Release — лёгкий стеклянный браузер на Android WebView.</p>
+        <p>Закрепить сайт на главной: долгое нажатие на вкладку.</p></section>
+    </div></div>
+</main>
+<div id="ctx" class="glass" hidden></div>
+<script src="android.js"></script>
+<script src="galaxy.js"></script><script src="app.js"></script></body></html>
